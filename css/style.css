@@ -1,0 +1,345 @@
+/* =========================================================
+   Hollow Pine · mobile-first styles on top of Bootstrap 5
+   Palette: forest #1f3a2e · moss #4b6b4f · cream #f6f1e7
+            ember #d98a3d · bark #2b2621
+   ========================================================= */
+
+:root {
+  --forest: #1f3a2e;
+  --forest-dark: #16291f;
+  --moss: #4b6b4f;
+  --cream: #f6f1e7;
+  --cream-dark: #ece3d2;
+  --ember: #d98a3d;
+  --ember-dark: #b96f26;
+  --bark: #2b2621;
+  --radius: 1rem;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--bark);
+  background: #fff;
+  line-height: 1.65;
+}
+
+h1, h2, h3, .brand-text { font-family: var(--font-display); }
+
+a { color: var(--moss); }
+a:hover { color: var(--forest); }
+
+/* ---------- Utility colours ---------- */
+.bg-cream  { background: var(--cream); }
+.bg-forest { background: var(--forest); }
+.text-cream { color: var(--cream) !important; }
+.text-moss  { color: var(--moss) !important; }
+.text-ember { color: var(--ember) !important; }
+
+/* ---------- Buttons ---------- */
+.btn-ember {
+  --bs-btn-bg: var(--ember);
+  --bs-btn-border-color: var(--ember);
+  --bs-btn-color: #1b1408;
+  --bs-btn-hover-bg: var(--ember-dark);
+  --bs-btn-hover-border-color: var(--ember-dark);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: var(--ember-dark);
+  --bs-btn-active-border-color: var(--ember-dark);
+  font-weight: 600;
+}
+.btn-forest {
+  --bs-btn-bg: var(--forest);
+  --bs-btn-border-color: var(--forest);
+  --bs-btn-color: var(--cream);
+  --bs-btn-hover-bg: var(--moss);
+  --bs-btn-hover-border-color: var(--moss);
+  --bs-btn-hover-color: #fff;
+  font-weight: 500;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+  background: rgba(22, 41, 31, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: padding .25s ease, box-shadow .25s ease;
+  padding-block: .6rem;
+}
+.navbar.scrolled { box-shadow: 0 4px 18px rgba(0,0,0,.25); padding-block: .35rem; }
+.brand-text { font-size: 1.35rem; font-weight: 700; color: var(--cream); letter-spacing: .01em; }
+.navbar .nav-link { color: rgba(246,241,231,.8); font-weight: 500; }
+.navbar .nav-link:hover,
+.navbar .nav-link.active { color: var(--ember); }
+.navbar-collapse { padding-bottom: .75rem; }
+
+/* ---------- Hero ---------- */
+.hero {
+  min-height: 88vh;
+  min-height: 88svh;
+  padding-top: 90px;
+  color: var(--cream);
+  background:
+    linear-gradient(180deg, rgba(22,41,31,.35) 0%, rgba(22,41,31,.25) 40%, rgba(22,41,31,.88) 100%),
+    url("https://images.pexels.com/photos/2437289/pexels-photo-2437289.jpeg?auto=compress&cs=tinysrgb&w=1400") center / cover no-repeat;
+}
+.display-title {
+  font-size: clamp(2.3rem, 8vw, 4.6rem);
+  font-weight: 700;
+  line-height: 1.05;
+  margin-bottom: 1rem;
+}
+.hero-lead { max-width: 36rem; color: rgba(246,241,231,.9); font-size: 1.05rem; }
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  font-size: .78rem;
+  font-weight: 600;
+  color: var(--ember);
+  margin-bottom: .5rem;
+}
+
+/* ---------- Sections ---------- */
+.section { padding: 4rem 0; }
+.section-title {
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  font-weight: 700;
+  color: var(--forest);
+  margin-bottom: 1rem;
+}
+.section-sub { max-width: 38rem; color: #5b554d; }
+
+/* ---------- Counters ---------- */
+.stat {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 1.5rem .75rem;
+  box-shadow: 0 6px 20px rgba(31,58,46,.08);
+  height: 100%;
+}
+.stat-num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 7vw, 2.8rem);
+  font-weight: 700;
+  color: var(--forest);
+  line-height: 1.1;
+}
+.stat-label { font-size: .88rem; color: #6a635a; }
+
+/* ---------- Cabin cards ---------- */
+.cabin-card {
+  border: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 8px 28px rgba(31,58,46,.1);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.cabin-card:hover { transform: translateY(-4px); box-shadow: 0 14px 34px rgba(31,58,46,.16); }
+.cabin-card .card-img-top { aspect-ratio: 3 / 2; object-fit: cover; height: auto; }
+.cabin-card .card-title { color: var(--forest); font-weight: 700; margin: 0; }
+.price { font-weight: 600; color: var(--ember-dark); white-space: nowrap; }
+.price small { font-weight: 400; color: #7a7268; }
+.cabin-facts {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+.cabin-facts li {
+  background: var(--cream);
+  border-radius: 99px;
+  padding: .25rem .7rem;
+  font-size: .82rem;
+}
+.cabin-facts i { color: var(--moss); margin-right: .2rem; }
+
+/* ---------- Carousel ---------- */
+#seasons p { color: rgba(246,241,231,.85); }
+.carousel-item img { aspect-ratio: 4 / 3; object-fit: cover; }
+.carousel-caption {
+  left: 0; right: 0; bottom: 0;
+  padding: 3rem 1.25rem 2.5rem;
+  text-align: left;
+  background: linear-gradient(0deg, rgba(22,41,31,.92), rgba(22,41,31,0));
+}
+.carousel-caption h3 { font-family: var(--font-display); color: var(--ember); margin-bottom: .25rem; }
+.carousel-caption p { font-size: .92rem; margin: 0; }
+.carousel-indicators { margin-bottom: .6rem; }
+
+/* ---------- Features ---------- */
+.feature {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  height: 100%;
+  border: 1px solid var(--cream-dark);
+}
+.feature h3 { font-family: var(--font-body); font-weight: 600; color: var(--forest); font-size: 1rem; }
+.feature p { margin: 0; font-size: .93rem; color: #5b554d; }
+.feature-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  background: var(--forest);
+  color: var(--ember);
+  font-size: 1.35rem;
+  margin-bottom: .9rem;
+}
+
+/* ---------- Video facade ---------- */
+.video-facade {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  background: #000;
+  box-shadow: 0 12px 36px rgba(0,0,0,.2);
+}
+.video-facade img { width: 100%; height: 100%; object-fit: cover; opacity: .82; transition: opacity .25s; }
+.video-facade:hover img, .video-facade:focus img { opacity: .65; }
+.play-btn {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 84px; height: 84px;
+  border-radius: 50%;
+  background: var(--ember);
+  color: #1b1408;
+  display: grid;
+  place-items: center;
+  font-size: 2.6rem;
+  transition: transform .2s;
+}
+.video-facade:hover .play-btn { transform: scale(1.08); }
+.video-facade iframe { border: 0; }
+
+/* ---------- Gallery ---------- */
+.gallery-item {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: .75rem;
+  overflow: hidden;
+  background: var(--cream-dark);
+}
+.gallery-item img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  transition: transform .4s ease;
+}
+.gallery-item:hover img, .gallery-item:focus img { transform: scale(1.06); }
+#lightbox .modal-content { padding: 0 .5rem; }
+
+/* ---------- Testimonials ---------- */
+.quote {
+  background: var(--cream);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  margin: 0;
+  position: relative;
+}
+.quote::before {
+  content: "\201C";
+  position: absolute;
+  top: -.4rem; right: 1.2rem;
+  font-family: var(--font-display);
+  font-size: 5rem;
+  color: rgba(217,138,61,.25);
+  line-height: 1;
+}
+.quote blockquote { font-size: 1rem; margin-bottom: 1rem; }
+.quote figcaption { font-weight: 600; color: var(--moss); font-size: .88rem; }
+.stars { color: var(--ember); margin-bottom: .75rem; letter-spacing: .1em; }
+
+/* ---------- Accordion ---------- */
+.accordion {
+  --bs-accordion-border-color: var(--cream-dark);
+  --bs-accordion-active-bg: var(--forest);
+  --bs-accordion-active-color: var(--cream);
+  --bs-accordion-btn-focus-box-shadow: 0 0 0 .2rem rgba(217,138,61,.35);
+  --bs-accordion-border-radius: var(--radius);
+  --bs-accordion-inner-border-radius: var(--radius);
+}
+.accordion-button { font-weight: 600; }
+.accordion-button:not(.collapsed)::after { filter: brightness(0) invert(1); }
+
+/* ---------- Location ---------- */
+.route-list li { padding: .35rem 0; }
+.route-list i { color: var(--ember-dark); margin-right: .5rem; }
+.map-wrap { box-shadow: 0 10px 30px rgba(31,58,46,.12); }
+.map-wrap iframe { border: 0; }
+
+/* ---------- CTA band ---------- */
+.cta-band {
+  padding: 4rem 0;
+  background:
+    linear-gradient(rgba(22,41,31,.86), rgba(22,41,31,.86)),
+    url("https://images.pexels.com/photos/4827/nature-forest-trees-fog.jpeg?auto=compress&cs=tinysrgb&w=1200") center / cover;
+  color: rgba(246,241,231,.9);
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  background: var(--forest-dark);
+  color: rgba(246,241,231,.72);
+  padding: 3rem 0 1.5rem;
+}
+.footer a { color: var(--cream); text-decoration: none; }
+.footer a:hover { color: var(--ember); }
+.footer hr { border-color: rgba(246,241,231,.15); margin: 2rem 0 1.25rem; }
+.footer-heading {
+  font-family: var(--font-body);
+  font-size: .8rem;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--ember);
+  margin-bottom: 1rem;
+}
+.footer-list li { margin-bottom: .45rem; }
+.footer-list i { margin-right: .4rem; color: var(--ember); }
+.socials { display: flex; gap: .6rem; flex-wrap: wrap; }
+.socials a {
+  width: 42px; height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(246,241,231,.3);
+  font-size: 1.1rem;
+  transition: background .2s, border-color .2s;
+}
+.socials a:hover { background: var(--ember); border-color: var(--ember); color: #1b1408; }
+
+/* ---------- Focus visibility ---------- */
+a:focus-visible, button:focus-visible, [role="button"]:focus-visible {
+  outline: 3px solid var(--ember);
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   Larger screens (mobile-first: these only add)
+   ========================================================= */
+@media (min-width: 768px) {
+  .section { padding: 5.5rem 0; }
+  .hero-lead { font-size: 1.15rem; }
+  .carousel-item img { aspect-ratio: 16 / 10; }
+}
+
+@media (min-width: 992px) {
+  .navbar-collapse { padding-bottom: 0; }
+  .section { padding: 6.5rem 0; }
+  .cta-band { padding: 5.5rem 0; background-attachment: fixed; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}
